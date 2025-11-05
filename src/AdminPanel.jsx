@@ -7,7 +7,7 @@ const AdminPanel = () => {
   const [editingId, setEditingId] = useState(null);
 
   const fetchQuestions = async () => {
-    const res = await axios.get("http://localhost:4000/questions");
+    const res = await axios.get("https://mern-quiz-backend-1-fl26.onrender.com/questions");
     setQuestions(res.data);
   };
 
@@ -16,11 +16,11 @@ const AdminPanel = () => {
   const handleAdd = async () => {
     if (editingId) {
       // update mode
-      await axios.put(`http://localhost:4000/questions/${editingId}`, form);
+      await axios.put(`https://mern-quiz-backend-1-fl26.onrender.com/questions/${editingId}`, form);
       setEditingId(null);
     } else {
       // add mode
-      await axios.post("http://localhost:4000/questions", form);
+      await axios.post("https://mern-quiz-backend-1-fl26.onrender.com/questions", form);
     }
     fetchQuestions();
     setForm({ question:"", options:["","","",""], answer:0 });
@@ -32,7 +32,7 @@ const AdminPanel = () => {
   };
 
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:4000/questions/${id}`);
+    await axios.delete(`https://mern-quiz-backend-1-fl26.onrender.com/questions/${id}`);
     fetchQuestions();
   };
 

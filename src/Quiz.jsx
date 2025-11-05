@@ -11,7 +11,7 @@ const Quiz = () => {
   const [extraname, setExtraname]=useState("")
 
   useEffect(() => {
-    axios.get("http://localhost:4000/questions")
+    axios.get("https://mern-quiz-backend-1-fl26.onrender.com/questions")
       .then(res => setQuestions(res.data))
       .catch(err => console.log(err));
   }, []);
@@ -23,12 +23,12 @@ const Quiz = () => {
   };
 
   const saveScore = async () => {
-    await axios.post("http://localhost:4000/scores", {
+    await axios.post("https://mern-quiz-backend-1-fl26.onrender.com/scores", {
       username,
       score,
       total: questions.length
     });
-    const res = await axios.get(`http://localhost:4000/scores/${username}`);
+    const res = await axios.get(`https://mern-quiz-backend-1-fl26.onrender.com/scores/${username}`);
     setHistory(res.data);
   };
 
